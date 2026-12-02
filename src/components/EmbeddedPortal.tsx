@@ -5,8 +5,8 @@ import {
   X, Zap, Sparkles 
 } from 'lucide-react';
 import { cn } from '../lib/utils';
-import { GEMS } from '../constants/gems';
-import { SUBJECT_GEMS } from '../constants/gems';
+import { GEMS, SUBJECT_GEMS } from '../constants/gems';
+import { STRANDS } from '../constants/petData';
 
 export const EmbeddedPortal = ({ 
   url, 
@@ -63,6 +63,25 @@ export const EmbeddedPortal = ({
         category: 'Subject Courses • 雙語學科',
         type: foundSubject.type
       };
+    }
+    // Check in STRANDS (planet integrated platforms)
+    for (const [strandKey, strandInfo] of Object.entries(STRANDS)) {
+      if ('url' in strandInfo && strandInfo.url === url) {
+        let displayCategory = `${strandInfo.planet} • ${strandInfo.nameZh}`;
+        if (strandKey === 'vocabulary') displayCategory = 'Venus • 核心字彙';
+        if (strandKey === 'pronunciation') displayCategory = 'Mars • 發音練習';
+        if (strandKey === 'grammar') displayCategory = 'Mercury • 核心文法';
+        if (strandKey === 'tests') displayCategory = 'Jupiter • 標準測驗';
+        if (strandKey === 'saturn') displayCategory = 'Saturn • 雙語學科';
+        if (strandKey === 'uranus') displayCategory = 'Uranus • 實用工具';
+        if (strandKey === 'neptune') displayCategory = 'Neptune • 輕鬆遊戲';
+        return {
+          name: strandInfo.name,
+          nameZh: strandInfo.nameZh,
+          category: displayCategory,
+          type: 'diamond'
+        };
+      }
     }
     // Universal Challenge
     if (url === 'https://ducj-creator.github.io/etgame.html') {
