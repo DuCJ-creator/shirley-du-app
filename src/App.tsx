@@ -3163,6 +3163,14 @@ export default function App() {
       setShowLoginModal(true);
       return;
     }
+    const strandInfo = STRANDS[strand as keyof typeof STRANDS];
+    if (strandInfo && 'url' in strandInfo && strandInfo.url) {
+      if (user) {
+        addPointLog(user.uid, 'quiz', 0, `Opened portal: ${strandInfo.name} (${strandInfo.planet})`);
+      }
+      setActivePortalUrl(strandInfo.url);
+      return;
+    }
     setCurrentStrand(strand);
     setShowSubjects(true);
   };
@@ -3844,23 +3852,19 @@ export default function App() {
                               setShowLoginModal(true);
                             } else {
                               if (gem.url === 'subjects') {
-                                setCurrentStrand('vocabulary');
+                                setCurrentStrand('saturn');
                                 setVocabSearchTerm("");
                                 setShowSubjects(true);
                                 setActivePortalUrl(null);
                               } else {
+                                handleVisitGem(gem.name);
                                 setActivePortalUrl(gem.url);
                               }
                             }
                           }}
-                          onSelectStrand={(strand, requiresLogin) => {
+                          onSelectStrand={(strand) => {
                             setShowScrollMap(false);
-                            if (requiresLogin && !user) {
-                              setShowLoginModal(true);
-                            } else {
-                              setCurrentStrand(strand);
-                              setShowSubjects(true);
-                            }
+                            handleStrandClick(strand);
                           }}
                         />
                       </div>
