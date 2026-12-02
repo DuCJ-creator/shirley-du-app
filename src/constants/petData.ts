@@ -147,11 +147,11 @@ export const FOOD_TIERS = [
 ];
 
 export const STRANDS = {
-  grammar: { name: 'E Grammar', nameZh: '核心文法', planet: 'Mercury', color: '#a9a9a9', icon: PenTool, class: 'planet-mercury', size: 0.45, orbit: 1 },
-  vocabulary: { name: 'E Vocabulary', nameZh: '核心字彙', planet: 'Venus', color: '#ffd700', icon: BookOpen, class: 'planet-venus', size: 0.75, orbit: 2 },
-  pronunciation: { name: 'Pronunciation', nameZh: '發音練習', planet: 'Mars', color: '#ff4500', icon: Mic2, class: 'planet-mars', size: 0.6, orbit: 3 },
-  tests: { name: 'ST.Tests', nameZh: '標準測驗', planet: 'Jupiter', color: '#deb887', icon: GraduationCap, class: 'planet-jupiter', size: 1.25, orbit: 4 },
-  saturn: { name: 'Bi-lingual Subjects', nameZh: '雙語學科', planet: 'Saturn', color: '#f4a460', icon: GraduationCap, class: 'planet-saturn', size: 0.95, orbit: 5 },
-  uranus: { name: 'Handy Tools', nameZh: '實用工具', planet: 'Uranus', color: '#40e0d0', icon: Hammer, class: 'planet-uranus', size: 0.8, orbit: 6 },
-  neptune: { name: 'Fun Games', nameZh: '輕鬆遊戲', planet: 'Neptune', color: '#1e90ff', icon: Gamepad2, class: 'planet-neptune', size: 0.78, orbit: 7 },
+  grammar: { name: 'E Grammar', nameZh: '核心文法', planet: 'Mercury', color: '#a9a9a9', icon: PenTool, class: 'planet-mercury', size: 0.45, orbit: 1, url: 'https://grammar.ducj.workers.dev/' },
+  vocabulary: { name: 'E Vocabulary', nameZh: '核心字彙', planet: 'Venus', color: '#ffd700', icon: BookOpen, class: 'planet-venus', size: 0.75, orbit: 2, url: 'https://vocabulary.ducj.workers.dev/' },
+  pronunciation: { name: 'Pronunciation', nameZh: '發音練習', planet: 'Mars', color: '#ff4500', icon: Mic2, class: 'planet-mars', size: 0.6, orbit: 3, url: 'https://pronunciation.ducj.workers.dev/' },
+  tests: { name: 'ST.Tests', nameZh: '標準測驗', planet: 'Jupiter', color: '#deb887', icon: GraduationCap, class: 'planet-jupiter', size: 1.25, orbit: 4, url: 'https://standard-tests.ducj.workers.dev/' },
+  saturn: { name: 'Bi-lingual Subjects', nameZh: '雙語學科', planet: 'Saturn', color: '#f4a460', icon: GraduationCap, class: 'planet-saturn', size: 0.95, orbit: 5, url: 'https://bilingual-subjects.ducj.workers.dev/' },
+  uranus: { name: 'Handy Tools', nameZh: '實用工具', planet: 'Uranus', color: '#40e0d0', icon: Hammer, class: 'planet-uranus', size: 0.8, orbit: 6, url: 'https://handy-tools.ducj.workers.dev/' },
+  neptune: { name: 'Fun Games', nameZh: '輕鬆遊戲', planet: 'Neptune', color: '#1e90ff', icon: Gamepad2, class: 'planet-neptune', size: 0.78, orbit: 7, url: 'https://fun-games.ducj.workers.dev/' },
 };
