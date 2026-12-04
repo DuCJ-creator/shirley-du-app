@@ -37,10 +37,10 @@ const UniverseDisplay = ({ user, userData, onStrandClick, onUpdateAvatar, onSpac
     return () => window.removeEventListener('resize', checkMobile);
   }, []);
 
-  const orbitDistances = isMobile ? [90, 140, 190, 240, 290, 340, 390] : [100, 145, 190, 235, 280, 325, 370];
+  const orbitDistances = isMobile ? [90, 140, 190, 240, 290, 340, 390, 440] : [105, 145, 185, 225, 265, 305, 345, 385];
   
-  // Adjusted angles for better visibility and avoiding overlap with side branding for 7 planets
-  const desktopAngles = [25, 76, 127, 178, 229, 280, 331];
+  // Balanced spiral distribution for 8 planets preventing label/orbit overlaps
+  const desktopAngles = [335, 45, 102, 152, 196, 242, 288, 328];
   
   if (isMobile) {
     // S-Curve logic for mobile
@@ -53,7 +53,7 @@ const UniverseDisplay = ({ user, userData, onStrandClick, onUpdateAvatar, onSpac
           <SpaceshipCenter onClick={onSpaceshipClick} />
         </div>
 
-        <div className="relative w-full h-[840px]">
+        <div className="relative w-full h-[950px]">
           {Object.entries(STRANDS).map(([key, info], index) => {
             const orbitIdx = info.orbit - 1;
             const dist = orbitDistances[orbitIdx] || 330;
@@ -97,58 +97,60 @@ const UniverseDisplay = ({ user, userData, onStrandClick, onUpdateAvatar, onSpac
   }
 
   return (
-    <div className="relative w-full h-[85vh] flex items-center justify-center">
+    <div className="relative w-full min-h-[820px] h-[88vh] flex items-center justify-center overflow-visible">
       {/* Central Star Glow - Enhanced for Depth & Vibrancy */}
-      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-cyan-400/15 blur-[120px] animate-pulse rounded-full pointer-events-none" />
+      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[640px] h-[640px] bg-cyan-400/15 blur-[120px] animate-pulse rounded-full pointer-events-none" />
       
-      {/* Orbital Rings - Vibrant and clear */}
-      <div className="absolute inset-0 pointer-events-none flex items-center justify-center">
-        {orbitDistances.map((dist, i) => (
-            <motion.div 
-              key={i}
-              className="absolute border border-dotted rounded-full transition-colors duration-1000"
+      <div className="relative w-full h-full flex items-center justify-center scale-[0.80] md:scale-[0.86] lg:scale-[0.94] xl:scale-100 origin-center">
+        {/* Orbital Rings - Vibrant and clear */}
+        <div className="absolute inset-0 pointer-events-none flex items-center justify-center">
+          {orbitDistances.map((dist, i) => (
+              <motion.div 
+                key={i}
+                className="absolute border border-dotted rounded-full transition-colors duration-1000"
+                style={{ 
+                  width: dist * 2, 
+                  height: dist * 2,
+                  borderColor: hoveredOrbit === i + 1 ? 'rgba(34,211,238,0.5)' : 'rgba(255,255,255,0.08)',
+                  transform: hoveredOrbit === i + 1 ? 'scale(1.005)' : 'scale(1)'
+                }}
+              />
+          ))}
+        </div>
+
+        <div className="scale-75 lg:scale-100">
+          <SpaceshipCenter onClick={onSpaceshipClick} />
+        </div>
+
+        {/* Planets */}
+        {Object.entries(STRANDS).map(([key, info], index) => {
+          const orbitIdx = info.orbit - 1;
+          const angle = desktopAngles[index] ?? 0;
+          const distance = orbitDistances[orbitIdx] ?? 250;
+          const x = Math.cos((angle * Math.PI) / 180) * distance;
+          const y = Math.sin((angle * Math.PI) / 180) * distance;
+
+          return (
+            <div 
+              key={key}
+              className="absolute top-1/2 left-1/2"
               style={{ 
-                width: dist * 2, 
-                height: dist * 2,
-                borderColor: hoveredOrbit === i + 1 ? 'rgba(34,211,238,0.5)' : 'rgba(255,255,255,0.08)',
-                transform: hoveredOrbit === i + 1 ? 'scale(1.005)' : 'scale(1)'
+                transform: `translate(calc(-50% + ${x}px), calc(-50% + ${y}px))`
               }}
-            />
-        ))}
+              onMouseEnter={() => setHoveredOrbit(info.orbit)}
+              onMouseLeave={() => setHoveredOrbit(null)}
+            >
+              <Planet 
+                strand={key as Strand} 
+                info={info} 
+                onClick={() => onStrandClick(key as Strand)}
+                disabled={!(key === 'uranus' || key === 'neptune') && !user}
+                isHovered={hoveredOrbit === info.orbit}
+              />
+            </div>
+          );
+        })}
       </div>
-
-      <div className="scale-75 lg:scale-100">
-        <SpaceshipCenter onClick={onSpaceshipClick} />
-      </div>
-
-      {/* Planets */}
-      {Object.entries(STRANDS).map(([key, info], index) => {
-        const orbitIdx = info.orbit - 1;
-        const angle = desktopAngles[index] || 0;
-        const distance = orbitDistances[orbitIdx] || 250;
-        const x = Math.cos((angle * Math.PI) / 180) * distance;
-        const y = Math.sin((angle * Math.PI) / 180) * distance;
-
-        return (
-          <div 
-            key={key}
-            className="absolute top-1/2 left-1/2"
-            style={{ 
-              transform: `translate(calc(-50% + ${x}px), calc(-50% + ${y}px))`
-            }}
-            onMouseEnter={() => setHoveredOrbit(info.orbit)}
-            onMouseLeave={() => setHoveredOrbit(null)}
-          >
-            <Planet 
-              strand={key as Strand} 
-              info={info} 
-              onClick={() => onStrandClick(key as Strand)}
-              disabled={!(key === 'uranus' || key === 'neptune') && !user}
-              isHovered={hoveredOrbit === info.orbit}
-            />
-          </div>
-        );
-      })}
     </div>
   );
 };
@@ -480,7 +482,7 @@ const PreLoginExplorer = ({ onSelectGem, onSelectStrand }: {
       ) : (
         /* Regular Table of Contents Grid */
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 md:gap-10">
-          {(['grammar', 'vocabulary', 'pronunciation', 'tests', 'saturn', 'uranus', 'neptune'] as Strand[]).map((strandKey) => {
+          {(['grammar', 'vocabulary', 'earth', 'pronunciation', 'tests', 'saturn', 'uranus', 'neptune'] as Strand[]).map((strandKey) => {
             const info = STRANDS[strandKey];
             if (!info) return null;
             
@@ -1154,6 +1156,16 @@ const Planet = ({ strand, info, onClick, disabled, isHovered }: { strand: Strand
           <div className="absolute inset-0 opacity-40 mix-blend-overlay planet-texture rounded-full overflow-hidden" />
           <div className="absolute inset-0 bg-gradient-to-tr from-black/60 via-transparent to-white/20 rounded-full" />
           
+          {/* Earth Continents & Cloud Swirls */}
+          {strand === 'earth' && (
+            <div className="absolute inset-0 rounded-full overflow-hidden pointer-events-none">
+              <div className="absolute top-[16%] left-[18%] w-[36%] h-[28%] bg-emerald-400/55 rounded-full blur-[1.5px] rotate-12" />
+              <div className="absolute top-[42%] left-[44%] w-[40%] h-[24%] bg-emerald-500/50 rounded-full blur-[2px] -rotate-6" />
+              <div className="absolute bottom-[16%] left-[24%] w-[30%] h-[22%] bg-teal-400/45 rounded-full blur-[1.5px]" />
+              <div className="absolute top-[22%] right-[14%] w-[38%] h-[10%] bg-white/30 rounded-full blur-[2px] -rotate-12" />
+            </div>
+          )}
+
           {/* Atmospheric Glow */}
           <div className="absolute inset-[-2px] rounded-full border border-white/10 opacity-50" />
           
@@ -1342,7 +1354,7 @@ const EmbeddedPortalLegacy = ({
         if (strandKey === 'pronunciation') displayCategory = 'Pronunciation • 語音發音';
         if (strandKey === 'grammar') displayCategory = 'Grammar • 文句與文法';
         if (strandKey === 'tests') displayCategory = 'Tests • 隨堂測驗';
-        if (strandKey === 'earth') displayCategory = 'Vocab Competency • 單字王';
+        if (strandKey === 'earth') displayCategory = 'Earth • 英文五維';
         if (strandKey === 'saturn') displayCategory = 'Bi-lingual Subjects • 雙語學科';
         if (strandKey === 'uranus') displayCategory = 'Uranus Tools • 天王星工具';
         if (strandKey === 'neptune') displayCategory = 'Neptune Training • 海王星培訓';
@@ -2406,6 +2418,7 @@ const PetSection = ({
 const STRAND_QUOTES: Record<string, { title: string; subtitle: string; color: string }> = {
   grammar: { title: "Speak with Clarity.", subtitle: "Core Grammar", color: "#cbd5e1" },
   vocabulary: { title: "Words open Worlds.", subtitle: "Core Vocabulary", color: "#ffd700" },
+  earth: { title: "Five Dimensions of Mastery.", subtitle: "Listen · Watch · Read · Speak · Write", color: "#38bdf8" },
   pronunciation: { title: "Voice your Mind.", subtitle: "Pronunciation Practice", color: "#ff4500" },
   tests: { title: "Practice makes Perfect.", subtitle: "Standardized Tests", color: "#deb887" },
   saturn: { title: "Knowledge is Power.", subtitle: "Francis Bacon", color: "#f4a460" },
