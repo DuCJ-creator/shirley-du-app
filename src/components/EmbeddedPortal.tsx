@@ -42,7 +42,7 @@ export const EmbeddedPortal = ({
         if (strandKey === 'pronunciation') displayCategory = 'Pronunciation • 語音發音';
         if (strandKey === 'grammar') displayCategory = 'Grammar • 文句與文法';
         if (strandKey === 'tests') displayCategory = 'Tests • 隨堂測驗';
-        if (strandKey === 'earth') displayCategory = 'Vocab Competency • 單字王';
+        if (strandKey === 'earth') displayCategory = 'Earth • 英文五維';
         if (strandKey === 'saturn') displayCategory = 'Bi-lingual Subjects • 雙語學科';
         if (strandKey === 'uranus') displayCategory = 'Uranus Tools • 天王星工具';
         if (strandKey === 'neptune') displayCategory = 'Neptune Training • 海王星培訓';
@@ -69,6 +69,7 @@ export const EmbeddedPortal = ({
       if ('url' in strandInfo && strandInfo.url === url) {
         let displayCategory = `${strandInfo.planet} • ${strandInfo.nameZh}`;
         if (strandKey === 'vocabulary') displayCategory = 'Venus • 核心字彙';
+        if (strandKey === 'earth') displayCategory = 'Earth • 英文五維';
         if (strandKey === 'pronunciation') displayCategory = 'Mars • 發音練習';
         if (strandKey === 'grammar') displayCategory = 'Mercury • 核心文法';
         if (strandKey === 'tests') displayCategory = 'Jupiter • 標準測驗';
