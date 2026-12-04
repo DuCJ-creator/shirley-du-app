@@ -8,6 +8,13 @@ export const GEMS = {
     { name: 'TOEIC Vocabulary', nameZh: 'TOEIC 多益核心單字', url: 'https://vocabulary.ducj.workers.dev/?tool=toeic-vocabulary', type: 'topaz' },
     { name: 'Word Self-Practice', nameZh: '自主單字練習', url: 'https://vocabulary.ducj.workers.dev/?tool=word-self-practice', type: 'amethyst' },
   ],
+  earth: [
+    { name: 'Listening Comprehension', nameZh: '聽一聽 · Listen', url: 'https://ducj-creator.github.io/earth.html#listen', type: 'sapphire' },
+    { name: 'Audio-Visual Media', nameZh: '看一看 · Watch', url: 'https://ducj-creator.github.io/earth.html#watch', type: 'opal' },
+    { name: 'Extensive & Graded Reading', nameZh: '讀一讀 · Read', url: 'https://ducj-creator.github.io/earth.html#read', type: 'emerald' },
+    { name: 'AI Speaking & Pronunciation', nameZh: '說一說 · Speak', url: 'https://ducj-creator.github.io/earth.html#speak', type: 'topaz' },
+    { name: 'Writing & AI Feedback', nameZh: '寫一寫 · Write', url: 'https://ducj-creator.github.io/earth.html#write', type: 'amethyst' },
+  ],
   pronunciation: [
     { name: 'KK Phonics', nameZh: 'KK 音標', url: 'https://pronunciation.ducj.workers.dev/?tool=kk', type: 'sapphire' },
     { name: 'International Phonics', nameZh: '國際音標', url: 'https://pronunciation.ducj.workers.dev/?tool=ipa', type: 'ruby' },
